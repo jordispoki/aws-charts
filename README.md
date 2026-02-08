@@ -1,11 +1,14 @@
 # AWS Charts 📊
 
+![Hero Image](docs/images/hero.png)
+
 A Terminal User Interface (TUI) for visualizing AWS VPC resources using Textual and Graphviz.
 
 ## Features
 - **Interactive Region/VPC Selection**: Browse and select resources across your AWS account.
 - **Auto-Discovery**: Automatically fetches Instances, RDS, ALBs, NAT Gateways, Subnets, and Route Tables.
 - **Architectural Diagrams**: Generates logic-aware architectural diagrams with:
+    ![Sample Diagram](docs/images/sample_diagram.png)
     - Dedicated Route Table nodes and route summaries.
     - Security Group port correlation (labeled at subnet entry points).
     - Resource IPs (Internal/External) and DNS information.
@@ -27,7 +30,11 @@ A Terminal User Interface (TUI) for visualizing AWS VPC resources using Textual 
    ```
 3. Install dependencies:
    ```bash
-   pip install boto3 textual graphviz
+   pip install -r requirements.txt
+   ```
+   *For development/testing, install:*
+   ```bash
+   pip install -r requirements-dev.txt
    ```
 
 ## Usage
@@ -41,9 +48,20 @@ python3 main.py
 - `escape`: Go back to the previous selection screen.
 - `q`: Quit the application.
 
+## Development & Testing
+To run the automated test suite:
+1. Ensure `requirements-dev.txt` is installed.
+2. Run `pytest`:
+   ```bash
+   pytest tests/
+   ```
+
 ## Project Structure
-- `main.py`: The Textual TUI entry point and UI screens.
-- `aws_service.py`: AWS resource discovery layer.
-- `diagram_service.py`: Graphviz DOT generation and rendering logic.
-- `config_service.py`: Handles local state persistence.
+- `main.py`: The Textual TUI entry point.
+- `src/`: Core Python modules:
+    - `aws_service.py`: AWS resource discovery layer.
+    - `diagram_service.py`: Graphviz DOT generation and rendering logic.
+    - `config_service.py`: Handles local state persistence.
 - `output/`: Folder where generated diagrams are saved.
+- `docs/images/`: Visual assets for documentation.
+- `tests/`: Automated unit tests.

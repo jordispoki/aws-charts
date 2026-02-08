@@ -103,15 +103,18 @@ def get_vpc_resources(region_name: str, vpc_id: str) -> Dict[str, Any]:
     relevant_nats = [nat for nat in nat_gateways['NatGateways'] if nat['State'] != 'deleted']
 
     # Fetch Client VPN Endpoints
-    client_vpn_endpoints = ec2.describe_client_vpn_endpoints()
     relevant_client_vpn = []
-    for cvpn in client_vpn_endpoints['ClientVpnEndpoints']:
-        try:
-            associations = ec2.describe_client_vpn_target_networks(ClientVpnEndpointId=cvpn['ClientVpnEndpointId'])
-            if any(assoc['VpcId'] == vpc_id for assoc in associations['ClientVpnTargetNetworks']):
-                relevant_client_vpn.append(cvpn)
-        except:
-            continue
+    try:
+        client_vpn_endpoints = ec2.describe_client_vpn_endpoints()
+        for cvpn in client_vpn_endpoints['ClientVpnEndpoints']:
+            try:
+                associations = ec2.describe_client_vpn_target_networks(ClientVpnEndpointId=cvpn['ClientVpnEndpointId'])
+                if any(assoc['VpcId'] == vpc_id for assoc in associations['ClientVpnTargetNetworks']):
+                    relevant_client_vpn.append(cvpn)
+            except:
+                continue
+    except:
+        pass
 
     # Fetch Route Tables
     route_tables = ec2.describe_route_tables(Filters=[{'Name': 'vpc-id', 'Values': [vpc_id]}])

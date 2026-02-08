@@ -4,9 +4,9 @@ from textual.containers import Container, Vertical, Horizontal
 from textual.widgets import Header, Footer, Static, Button, ListItem, ListView, Label, Tree
 from textual.screen import Screen, ModalScreen
 from textual.binding import Binding
-import aws_service
-import diagram_service
-import config_service
+from src import aws_service
+from src import diagram_service
+from src import config_service
 
 class ErrorScreen(ModalScreen):
     """A modal screen to display errors with a copy button."""
